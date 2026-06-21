@@ -1,3 +1,4 @@
+from types import TracebackType
 from components import episode_row, podcast_row
 from starlette.responses import FileResponse
 
@@ -50,9 +51,12 @@ def FullPage(title: str = "FastHTML app", *args, cls="container", **kwargs):
     )
 
 
-def http_exception_handler(_req, exc: HTTPException):
+def http_exception_handler(_req, exc: Exception):
     # pretty-print HTTP errors with HTML instead of showing just plaintext
-    return FullPage(f"Status {exc.status_code}", P(f"{exc.detail}"))
+    if isinstance(exc, HTTPException):
+        return FullPage(f"Status {exc.status_code}", P(f"{exc.detail}"))
+
+    return FullPage("Internal Server Error", P(exc))
 
 
 exception_handlers = {404: http_exception_handler, 500: http_exception_handler}
