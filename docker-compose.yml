@@ -1,0 +1,8 @@
+services:
+  podcasts:
+    container_name: podcasts
+    image: ghcr.io/bnyro/podcasts:latest
+    build: .
+    ports:
+      - 127.0.0.1:8000:8000
+    restart: unless-stopped

@@ -1,0 +1,35 @@
+name: Create and publish a Docker image
+
+on:
+  push:
+
+jobs:
+  build-and-push-image:
+    strategy:
+      fail-fast: false
+
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # Used for signing SLSA attestations
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+    with:
+      output: image
+      push: ${{ github.event_name != 'pull_request' }}
+      platforms: linux/amd64,linux/arm64
+
+      cache: true
+      cache-scope: ${{ github.repository }}
+      cache-mode: max # max enables caching builder layers
+
+      meta-images: ghcr.io/${{ github.repository }}
+      meta-tags: |
+        # Tag default branch as latest
+        type=raw,value=latest,enable={{is_default_branch}}
+        # Tag all branches with their name
+        type=ref,event=branch,enable={{is_not_default_branch}}
