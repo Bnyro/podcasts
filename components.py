@@ -12,8 +12,8 @@ def episode_row(e: Episode, player_url: str):
                 P(
                     intersperse_non_null(
                         [
-                            Time(e.published.strftime("%B %d, %Y"), datetime=e.published.strftime("%Y-%m-%d"))
-                            if e.published
+                            Time(e.published_date.strftime("%B %d, %Y"), datetime=e.published_date.strftime("%Y-%m-%d"))
+                            if e.published_date
                             else None,
                             "Duration: " + str(timedelta(seconds=e.duration_secs)) if e.duration_secs else None,
                         ],

@@ -15,14 +15,17 @@ class PodcastRSSLoader:
         self.feed_url = feed_url
 
     def _to_episode(self, entry: dict[str, t.Any]) -> Episode:
-        published = None
+        published_date = None
         if entry.get("published_parsed"):
-            published = datetime.fromtimestamp(mktime(entry["published_parsed"]))
-
-        duration = parse_duration(entry.get("duration") or entry.get("itunes_duration"))
+            published_date = datetime.fromtimestamp(mktime(entry["published_parsed"]))
 
         return Episode(
-            entry["enclosures"][0]["href"], entry["title"], entry["description"], entry["author"], published, duration
+            stream_url=entry["enclosures"][0]["href"],
+            title=entry["title"],
+            description=entry.get("description", ""),
+            author=entry.get("author", ""),
+            published_date=published_date,
+            duration_secs=parse_duration(entry.get("duration") or entry.get("itunes_duration")),
         )
 
     def load_feed(self) -> list[Episode]:

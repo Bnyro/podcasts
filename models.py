@@ -2,6 +2,7 @@ from datetime import datetime
 from dataclasses import dataclass
 
 
+# 1:1 translation of podcastindex database scheme
 @dataclass
 class Podcast:
     id: int
@@ -67,6 +68,6 @@ class Episode:
     stream_url: str
     title: str
     description: str
-    auhor: str
-    published: datetime | None
+    author: str
+    published_date: datetime | None
     duration_secs: int | None
