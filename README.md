@@ -9,6 +9,8 @@ docker compose up
 ```
 
 ## Development
+The app is built using [FastHTML](https://fastht.ml), [HTMX](https://htmx.org) and [PicoCSS](https://picocss.com).
+
 ### Preparing the Database
 - Download the SQLite database from <https://podcastindex.org> and decompress it into `podcastindex_feeds.db`.
 - Run the script for generating the fulltext search index: `./generate_db_index.sh`.
